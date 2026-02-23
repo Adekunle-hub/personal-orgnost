@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,6 +12,7 @@ import {
   AlertCircle,
   BookOpen,
   ClipboardList,
+  MessageSquare,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -20,12 +22,21 @@ import { images } from "@/assets/images";
 import { useAppDispatch, useAppSelector } from "@/lib/store-hook";
 import { useRouter } from "next/navigation";
 import { logout } from "@/store/user-slice";
+import { mockUserMessages } from "@/lib/mock-data";
 
 export function Sidebar() {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { user } = useAppSelector((state) => state.auth);
+
+  // Calculate unread message count for non-admin users
+  const unreadCount = useMemo(() => {
+    if (user?.role === "ADMIN") return 0;
+    return mockUserMessages.filter(
+      (msg) => msg.userId === user?.id && !msg.isRead
+    ).length;
+  }, [user?.id, user?.role]);
 
   const handleLogout = async () => {
     await dispatch(logout());
@@ -40,6 +51,7 @@ export function Sidebar() {
     { href: "/incidents", label: "Incidents", icon: AlertCircle },
     { href: "/training", label: "Training", icon: BookOpen },
     { href: "/audits", label: "Audits", icon: ClipboardList },
+    { href: "/audits/communications", label: "Communications", icon: MessageSquare },
   ];
 
   const adminNavigation = [
@@ -72,18 +84,26 @@ export function Sidebar() {
       <nav className="flex-1 p-4 space-y-2">
         {items.map(({ href, label, icon: Icon }) => {
           const isActive = pathname === href;
+          const showBadge = label === "Communications" && unreadCount > 0;
           return (
             <Link key={href} href={href}>
               <Button
                 variant={isActive ? "default" : "ghost"}
-                className={`w-full justify-start gap-3 ${
+                className={`w-full justify-between gap-3 ${
                   isActive
                     ? "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary"
                     : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
                 }`}
               >
-                <Icon className="w-5 h-5" />
-                <span>{label}</span>
+                <div className="flex items-center gap-3">
+                  <Icon className="w-5 h-5" />
+                  <span>{label}</span>
+                </div>
+                {showBadge && (
+                  <span className="bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                    {unreadCount}
+                  </span>
+                )}
               </Button>
             </Link>
           );

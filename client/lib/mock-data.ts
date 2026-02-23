@@ -1,4 +1,5 @@
 export type UserRole = 'admin' | 'staff' | 'auditor'
+export type StaffLevel = 'Junior' | 'Senior' | 'Manager' | 'Director'
 
 export interface User {
   id: string
@@ -10,6 +11,7 @@ export interface User {
   company:string
   location?:string
   avatar?:string
+  staffLevel?: StaffLevel
 }
 
 export interface Document {
@@ -82,6 +84,26 @@ export interface Audit {
   workspace_id: string
 }
 
+export interface Communication {
+  id: string
+  from: string
+  title: string
+  content: string
+  targetRoles: UserRole[]
+  targetLevels: StaffLevel[]
+  createdAt: Date
+  priority: 'low' | 'medium' | 'high'
+  recipientIds: string[]
+}
+
+export interface UserMessage {
+  id: string
+  communicationId: string
+  userId: string
+  isRead: boolean
+  receivedAt: Date
+}
+
 // Mock Users
 export const mockUsers: User[] = [
   {
@@ -91,8 +113,8 @@ export const mockUsers: User[] = [
     role: 'admin',
     workspace_id: 'ws1',
     created_at: '2024-01-01',
-    company:"AB-Bond"
-
+    company:"AB-Bond",
+    staffLevel: 'Director'
   },
   {
     id: '2',
@@ -101,7 +123,8 @@ export const mockUsers: User[] = [
     role: 'staff',
     workspace_id: 'ws1',
     created_at: '2024-01-05',
-    company:"Soft Plc"
+    company:"Soft Plc",
+    staffLevel: 'Senior'
   },
   {
     id: '3',
@@ -110,7 +133,8 @@ export const mockUsers: User[] = [
     role: 'auditor',
     workspace_id: 'ws1',
     created_at: '2024-01-10',
-    company:"Soft place"
+    company:"Soft place",
+    staffLevel: 'Manager'
   },
 ]
 
@@ -270,5 +294,49 @@ export const mockAudits: Audit[] = [
     findings: '',
     status: 'planned',
     workspace_id: 'ws1',
+  },
+]
+
+// Mock Communications
+export const mockCommunications: Communication[] = [
+  {
+    id: '1',
+    from: '1',
+    title: 'New Environmental Policy Update',
+    content: 'Please review the updated environmental policy effective from March 2024. All staff members are required to complete the training within 2 weeks.',
+    targetRoles: ['staff', 'auditor'],
+    targetLevels: ['Junior', 'Senior'],
+    createdAt: new Date('2024-02-20'),
+    priority: 'high',
+    recipientIds: ['2'],
+  },
+  {
+    id: '2',
+    from: '1',
+    title: 'Quarterly Compliance Reminder',
+    content: 'Please ensure all quarterly compliance reports are submitted by the end of this month.',
+    targetRoles: ['staff'],
+    targetLevels: ['Senior', 'Manager'],
+    createdAt: new Date('2024-02-18'),
+    priority: 'medium',
+    recipientIds: ['2'],
+  },
+]
+
+// Mock User Messages
+export const mockUserMessages: UserMessage[] = [
+  {
+    id: 'um1',
+    communicationId: '1',
+    userId: '2',
+    isRead: false,
+    receivedAt: new Date('2024-02-20'),
+  },
+  {
+    id: 'um2',
+    communicationId: '2',
+    userId: '2',
+    isRead: true,
+    receivedAt: new Date('2024-02-18'),
   },
 ]

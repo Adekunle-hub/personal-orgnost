@@ -94,3 +94,25 @@ export interface RegisterCredentials {
   state: string;
   city: string;
 }
+
+export type StaffLevel = 'Junior' | 'Senior' | 'Manager' | 'Director';
+
+export interface Communication {
+  id: string;
+  from: string;
+  title: string;
+  content: string;
+  targetRoles: UserRole[];
+  targetLevels: StaffLevel[];
+  createdAt: Date;
+  priority: 'low' | 'medium' | 'high';
+  recipientIds: string[];
+}
+
+export interface UserMessage {
+  id: string;
+  communicationId: string;
+  userId: string;
+  isRead: boolean;
+  receivedAt: Date;
+}
