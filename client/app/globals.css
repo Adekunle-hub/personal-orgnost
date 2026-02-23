@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* Orbgnost Brand Colors */
+    --orbgnost-primary: 39 100% 50%; /* #faaf3b - Orange/Gold */
+    --orbgnost-secondary: 219 100% 27%; /* #002e89 - Dark Blue */
+    --orbgnost-tertiary: 156 58% 18%; /* #103d2e - Dark Green */
+    --orbgnost-accent-brown: 19 69% 35%; /* #8b3d10 - Brown */
+    --orbgnost-accent-lightgreen: 156 34% 84%; /* #d1e8df - Light Green */
+
+    /* Theme Colors */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: var(--orbgnost-primary);
+    --primary-foreground: 0 0% 3.9%;
+    --secondary: var(--orbgnost-secondary);
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 93.7%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: var(--orbgnost-tertiary);
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 93.7%;
+    --ring: var(--orbgnost-primary);
+    --chart-1: var(--orbgnost-primary);
+    --chart-2: var(--orbgnost-secondary);
+    --chart-3: var(--orbgnost-tertiary);
+    --chart-4: var(--orbgnost-accent-brown);
+    --chart-5: var(--orbgnost-accent-lightgreen);
+    --radius: 0.5rem;
+    --sidebar-background: var(--orbgnost-secondary);
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: var(--orbgnost-primary);
+    --sidebar-primary-foreground: 0 0% 3.9%;
+    --sidebar-accent: var(--orbgnost-tertiary);
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 219 100% 35%;
+    --sidebar-ring: var(--orbgnost-primary);
+  }
+
+}
+
+@layer base {
+  html {
+    font-family: var(--font-inter, system-ui, sans-serif);
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
